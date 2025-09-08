@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,22 @@ export const Land = (): JSX.Element => {
   const [currentStep, setCurrentStep] = useState("initial"); // initial, hero, steps, calculator, results, personal, property, energy
   const [electricBill, setElectricBill] = useState("");
   const isMobile = useIsMobile();
+  
+  // Responsive desktop scaling (design canvas is 1920x6326)
+  const DESIGN_WIDTH = 1920;
+  const DESIGN_HEIGHT = 6326;
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const updateScale = () => {
+      const vw = window.innerWidth;
+      const s = vw / DESIGN_WIDTH; // scale to fill any desktop width (up or down)
+      setScale(s);
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
   
   // Mobile menu state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -1075,7 +1091,10 @@ export const Land = (): JSX.Element => {
         </footer>
       </div>
       {/* Desktop Layout - Hidden on mobile */}
-      <div className="hidden md:block bg-[#06141b] w-[1920px] h-[6326px] relative">
+      <div className="hidden md:block bg-[#06141b] w-full overflow-x-hidden">
+        {/* Center a 1920px-wide canvas and scale it down on smaller viewports */}
+        <div className="mx-auto flex justify-center" style={{ height: `${DESIGN_HEIGHT * scale}px` }}>
+          <div className="relative" style={{ width: `${DESIGN_WIDTH}px`, height: `${DESIGN_HEIGHT}px`, transform: `scale(${scale})`, transformOrigin: 'top center' }}>
         <header className="w-[1920px] h-[86px] top-0 left-0 absolute z-10">
           <div className="w-full h-full bg-[#06141b] shadow-[0px_0px_25px_#07151c]">
             <div className="w-full h-full flex items-center px-16">
@@ -1666,6 +1685,8 @@ export const Land = (): JSX.Element => {
           </div>
         </footer>
 
+          </div>
+        </div>
       </div>
     </div>
   );

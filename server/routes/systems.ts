@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { ObjectId } from 'mongodb';
-import { getDb } from '../database/db';
+import { dbClient } from '../database/db';
 
 const router = Router();
 
@@ -16,7 +16,7 @@ router.get("/recommendations", async (req: Request, res: Response) => {
       });
     }
 
-    const db = await getDb();
+    const { db } = await dbClient;
     const systemsCollection = db.collection('systemTypes');
     
     // Convert electric bill to a number
@@ -79,7 +79,7 @@ router.get("/recommendations", async (req: Request, res: Response) => {
 // Get all system types
 router.get("/types", async (req: Request, res: Response) => {
   try {
-    const db = await getDb();
+    const { db } = await dbClient;
     const systemsCollection = db.collection('systemTypes');
     
     // Build query based on filters
@@ -110,7 +110,7 @@ router.get("/types", async (req: Request, res: Response) => {
 // Get a single system type by ID
 router.get("/types/:id", async (req: Request, res: Response) => {
   try {
-    const db = await getDb();
+    const { db } = await dbClient;
     const systemsCollection = db.collection('systemTypes');
     
     // Validate ID format
@@ -147,7 +147,7 @@ router.get("/types/:id", async (req: Request, res: Response) => {
 // Get all installation types
 router.get("/installation-types", async (req: Request, res: Response) => {
   try {
-    const db = await getDb();
+    const { db } = await dbClient;
     const installationTypes = await db.collection('installationTypes').find({}).toArray();
     
     res.json({
@@ -167,7 +167,7 @@ router.get("/installation-types", async (req: Request, res: Response) => {
 // Get all property types
 router.get("/property-types", async (req: Request, res: Response) => {
   try {
-    const db = await getDb();
+    const { db } = await dbClient;
     const propertyTypes = await db.collection('propertyTypes').find({}).toArray();
     
     res.json({
@@ -196,7 +196,7 @@ router.post("/calculate-cost", async (req: Request, res: Response) => {
       });
     }
     
-    const db = await getDb();
+    const { db } = await dbClient;
     const systemsCollection = db.collection('systemTypes');
     
     // Get system type details
