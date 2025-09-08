@@ -178,7 +178,7 @@ router.put("/:id", async (req: Request, res: Response) => {
       { returnDocument: 'after' }
     );
     
-    if (!result.value) {
+    if (!result || !result.value) {
       return res.status(404).json({
         success: false,
         message: 'Quote not found'
@@ -222,7 +222,7 @@ router.patch("/:id/status", async (req: Request, res: Response) => {
       { returnDocument: 'after' }
     );
     
-    if (!result.value) {
+    if (!result || !result.value) {
       return res.status(404).json({
         success: false,
         message: 'Quote not found'
